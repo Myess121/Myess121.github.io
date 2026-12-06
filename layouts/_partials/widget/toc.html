@@ -1,0 +1,27 @@
+{{ if .Context.Scratch.Get "TOCEnabled" }}
+    {{ $title := T "article.tableOfContents" }}
+    {{ $isPost := in .Context.Site.Params.mainSections .Context.Section }}
+    {{ if $isPost }}
+        <details class="article-toc-desktop">
+            <summary class="article-toc-toggle" aria-controls="TableOfContents">
+                <span class="article-toc-expand-label">{{ partial "helper/icon" "hash" }}{{ $title }}</span>
+                <span class="article-toc-collapse-label">收起目录</span>
+            </summary>
+            <div class="article-toc-resizer" role="separator" tabindex="0" aria-orientation="vertical"
+                aria-label="调整目录宽度" aria-controls="TableOfContents" hidden></div>
+    {{ end }}
+
+    <section class="widget archives">
+        <div class="widget-icon">
+            {{ partial "helper/icon" "hash" }}
+        </div>
+        <h2 class="widget-title section-title" id="article-toc-title">{{ $title }}</h2>
+        <div class="widget--toc">
+            <nav class="toc-nav" id="TableOfContents" aria-labelledby="article-toc-title">
+                {{ partial "article/components/toc" .Context | safeHTML }}
+            </nav>
+        </div>
+    </section>
+
+    {{ if $isPost }}</details>{{ end }}
+{{ end }}
